@@ -1,0 +1,11 @@
+FROM nginx:1.24-alpine
+
+# Копируем конфигурацию
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+
+# Устанавливаем инструменты для отладки (опционально)
+RUN apk add --no-cache openssl curl
+
+EXPOSE 443
+
+CMD ["nginx", "-g", "daemon off;"]
